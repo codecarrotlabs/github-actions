@@ -8,6 +8,10 @@ inputs:
   pnpm_version:
     description: "Pnpm version"
     required: true
+  working-directory:
+    description: "The directory where pnpm commands will be executed"
+    required: false
+    default: "."
 
 runs:
   using: "composite"
@@ -36,10 +40,11 @@ runs:
           ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
         # Generate a new cache whenever packages or source files change.
         key: |
-          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
         restore-keys: |
-          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
 
     - name: Install packages
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       run: pnpm install --frozen-lockfile

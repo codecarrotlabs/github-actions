@@ -40,9 +40,9 @@ runs:
           ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
         # Generate a new cache whenever packages or source files change.
         key: |
-          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
+          ${{ runner.os }}-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
         restore-keys: |
-          linux-OS-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
+          ${{ runner.os }}-node-v${{inputs.node_version }}-pnpm-v${{inputs.pnpm_version}}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
 
     - name: Install packages
       shell: bash
